@@ -1,23 +1,23 @@
 # Test log
 
-Run on 30 December 2026 by Claude (AI) on a local WordPress Playground copy (PHP 8.3, latest WordPress), in a Chromium browser; tests 1 and 8 on the public demo link. Re-run these yourself before relying on them.
+Run on 30 December 2026 by Claude (AI) after the 2.0 redesign: local WordPress Playground, headless Chrome, and a fresh online Playground. Re-run these yourself before relying on them.
 
 | # | Test | Result |
 | --- | --- | --- |
-| 1 | Open the demo link in a private window | Pass: loaded with content in about 20 seconds in headless Chrome and Edge, fresh profile, no login. Audience page, search and resource page worked. It did not start in the Claude desktop app's built-in browser (service worker error) |
-| 2 | Search "bullying" | Pass: 2 resources, both about bullying |
-| 3 | Combine filters; empty result | Pass: parents + reporting gives 2; an empty result says what to do |
-| 4 | Audience page | Pass: `/teachers/?ss_audience=young-people` still shows teacher resources only |
-| 5 | Past review date | Pass: "Overdue" on the resource page and first in the register |
-| 6 | Keyboard only | **Partial.** All 26 controls on the library page take focus with a visible outline; mobile menu closes on Escape. No full manual walkthrough |
-| 7 | 360, 768, 1440 px and 200% zoom | Pass for sideways scrolling on 9 pages at 360, 720, 768 and 1440 px (720 px stands in for 200% zoom). Real browser zoom not tried |
-| 8 | Chrome, Edge, Firefox | **Partial.** Demo link journeys pass in headless Chrome and Edge. Firefox not tried |
-| 9 | Follow every link | **Partial.** Internal pages all load. External links not all verified: Childline and NSPCC block automated checks and CEOP shows a CAPTCHA. Click each one by hand |
-| 10 | WAVE and Lighthouse | Lighthouse (home, library, one resource): accessibility 100, best practices 100, SEO 100, performance 95 to 97. **WAVE not run** |
+| 1 | Fresh online demo | Pass: loads with artwork, menu, fonts and search |
+| 2 | Home search for "bullying" | Pass: 2 resources |
+| 3 | Combined filters, removing a filter tag, empty result | Pass |
+| 4 | Audience page with another audience in the address | Pass: stays on its own audience |
+| 5 | Past review date | Pass |
+| 6 | Keyboard | **Partial.** 36 tab stops on the homepage show focus; mobile menu closes on Escape. No full manual walkthrough |
+| 7 | 1440, 768 and 375 px | Pass: no sideways scrolling on the pages checked. 200% browser zoom not tried |
+| 8 | Chrome, Edge, Firefox | **Partial.** Chrome, and Edge for the demo link. Firefox and Safari not tried |
+| 9 | External links | **Not all checked.** Click each one by hand |
+| 10 | Lighthouse (home, library, a resource, get help) | Accessibility 100, best practices 100, SEO 100, performance 95 to 97. **WAVE and screen reader not tried** |
 
-Also passed: 8 status-rule checks (`tests/status-test.php`); publishing an empty resource leaves a draft and lists what is missing; CSV export downloads 8 rows and is refused (403) without its security token.
+Also passed: reduced motion shows no animation; sensitive guides are still; menu and filters work without JavaScript; review register and CSV export (8 rows); the homepage opens in the block editor with no invalid blocks.
 
-Not measured: the 30-second find and 5-minute publish targets. An automated score does not prove WCAG compliance.
+An automated score does not prove WCAG compliance.
 
 ## Fault log
 
@@ -26,3 +26,4 @@ Not measured: the 30-second find and 5-minute publish targets. An automated scor
 | "Menu" button showed on desktop | A later `.ss-button` rule overrode the hide rule | More specific selector |
 | "bullying" search returned the CEOP guide | Its text mentioned bullying | Reworded the sentence |
 | Homepage links would break in the online demo | Links started with `/`, and Playground serves from a sub-folder | Full site addresses |
+| Topic pictures were cut off in circles | The shape cropped the artwork | Arch-shaped window |

@@ -1,14 +1,18 @@
 # Style guide
 
-| Colour | Contrast on white | Use |
-| --- | --- | --- |
-| Navy `#102A43` | 14.64 | Headings, body text |
-| Blue `#1E4964` | 9.58 | Links, buttons |
-| Teal `#4CC9B0` | 2.04 (fails) | Decoration, or accents on navy only |
-| Deep teal `#0B7A6B` | 5.24 | "Current" status |
-| Red `#B42318` | 6.57 | "Overdue" status |
+**Idea:** a safer, more connected digital world. **Motif:** arches (shelter), speech shapes (conversation) and one thread that connects people.
 
-- **Type:** Manrope headings, Inter 18 px reading text, lines of about 65 characters. Both fonts are stored in the theme.
-- **Status labels:** always words, never colour alone.
-- **Components:** header, mobile menu, breadcrumb, resource card, filter bar, status label, button, help panel, footer.
-- **Tone:** calm and plain. No images of distressed children.
+| Colour | Use |
+| --- | --- |
+| Forest `#12372A` | Text, buttons, search panel, footer |
+| Ivory `#FBF6EC` | Page background |
+| Moss `#2F6B4F` | Secondary text, illustration |
+| Lime `#CDEB7A` | Highlights, focus halo, teachers |
+| Coral `#F2735C` | The thread and underlines. Decoration only, not text on ivory |
+| Blush `#F8C3B4`, Lilac `#C3BDF4`, Butter `#F7CF66`, Sky `#BFE0E4` | Audience and topic fields |
+
+- **Type:** Bricolage Grotesque for headings; Atkinson Hyperlegible Next for reading, a face designed for legibility. Both stored in the theme.
+- **Logo:** two arched forms leaning into one shelter (`safespace-theme/art/mark.svg`).
+- **Status labels:** words, a colour and a different shape each (circle, square, diamond).
+- **Motion:** one hero entrance, a short float that stops, section reveals, card hover. Off for reduced motion, and on bullying and reporting guides.
+- **Tone:** calm and plain. No distressing imagery.
