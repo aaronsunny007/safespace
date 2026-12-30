@@ -13,7 +13,8 @@
 		<a class="ss-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">SafeSpace</a>
 		<button type="button" class="ss-button ss-menu-button" aria-expanded="false" aria-controls="ss-nav">Menu</button>
 		<nav class="ss-nav" id="ss-nav" aria-label="Main">
-			<?php wp_nav_menu( array( 'theme_location' => 'ss-primary', 'container' => false, 'fallback_cb' => false ) ); ?>
+			<?php // The name covers a demo where WordPress drops the location while switching themes.
+			wp_nav_menu( array( 'menu' => has_nav_menu( 'ss-primary' ) ? '' : 'SafeSpace header', 'theme_location' => 'ss-primary', 'container' => false, 'fallback_cb' => false ) ); ?>
 		</nav>
 	</div>
 </header>

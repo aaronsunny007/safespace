@@ -4,6 +4,10 @@ A small WordPress resource hub that shows one thing: safeguarding content can be
 
 SafeSpace is an independent portfolio demonstration. It is not a support service and is not connected to INEQE or any safeguarding organisation.
 
+[![22-second SafeSpace promo: the homepage, resource library, an overdue resource and the review register](docs/promo/safespace-promo.gif)](docs/promo/safespace-promo.mp4)
+
+[Watch with sound (MP4)](docs/promo/safespace-promo.mp4)
+
 ## Try it
 
 [Open the demo in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/aaronsunny007/safespace/main/blueprint.json). It runs in your browser and gives you a private copy, signed in as administrator. The link works only while this repository is public.
@@ -43,7 +47,7 @@ Then open http://127.0.0.1:9400. Start-up fails if the status-rule tests fail. I
 
 ## Not built yet
 
-Version 2: staff-only area, learning module, installable mobile version, data feed, contact form, print layout, up to 24 resources. Also outstanding: Figma wireframe, walkthrough video, screenshots.
+Version 2: staff-only area, learning module, installable mobile version, data feed, contact form, print layout, up to 24 resources. Also outstanding: Figma wireframe, walkthrough video.
 
 More: [test log](docs/test-log.md) · [AI log](docs/ai-log.md) · [style guide](docs/style-guide.md)
 
