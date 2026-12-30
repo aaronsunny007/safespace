@@ -34,11 +34,111 @@ $editor = $editor ? $editor->ID : wp_insert_user( array(
 $admins = get_users( array( 'role' => 'administrator', 'number' => 1 ) );
 wp_set_current_user( $admins[0]->ID ); // Allows the HTML below to be saved unfiltered.
 
+$home = <<<'HTML'
+<!-- wp:group {"className":"ss-hero","tagName":"section"} -->
+<section class="wp-block-group ss-hero"><!-- wp:group {"className":"ss-hero__copy"} -->
+<div class="wp-block-group ss-hero__copy"><!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">The online world is complicated. Finding guidance shouldn't be.</h1>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Calm, plain advice for the adults and young people finding their way through it. Every guide says where it came from and when it is due to be checked.</p>
+<!-- /wp:paragraph -->
+<!-- wp:shortcode -->
+[ss_search]
+<!-- /wp:shortcode -->
+<!-- wp:paragraph {"className":"ss-actions"} -->
+<p class="ss-actions"><a class="ss-button" href="/resources/">Explore all guidance</a> <a class="ss-link" href="/get-help/">Get help now</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+<!-- wp:shortcode -->
+[ss_art name="hero" class="ss-hero__art" alt="A teacher, a parent and a young person connected by one looping thread, sharing messages"]
+<!-- /wp:shortcode --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"ss-section ss-audiences","tagName":"section"} -->
+<section class="wp-block-group ss-section ss-audiences"><!-- wp:heading -->
+<h2 class="wp-block-heading">Start where you are</h2>
+<!-- /wp:heading -->
+<!-- wp:group {"className":"ss-audience ss-audience--teachers"} -->
+<div class="wp-block-group ss-audience ss-audience--teachers"><!-- wp:shortcode -->
+[ss_art name="audience-teachers"]
+<!-- /wp:shortcode -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="/teachers/">Teachers and education staff</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Checklists and guides for the classroom, and for the moment a pupil tells you something.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"ss-audience ss-audience--parents"} -->
+<div class="wp-block-group ss-audience ss-audience--parents"><!-- wp:shortcode -->
+[ss_art name="audience-parents"]
+<!-- /wp:shortcode -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="/parents/">Parents and carers</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>One worry at a time, with words you can use at the kitchen table.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"ss-audience ss-audience--young"} -->
+<div class="wp-block-group ss-audience ss-audience--young"><!-- wp:shortcode -->
+[ss_art name="audience-young-people"]
+<!-- /wp:shortcode -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="/young-people/">Young people</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Clear help without judgement. You are not in trouble for asking.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"ss-section ss-explore","tagName":"section"} -->
+<section class="wp-block-group ss-section ss-explore"><!-- wp:heading -->
+<h2 class="wp-block-heading">What is on your mind?</h2>
+<!-- /wp:heading -->
+<!-- wp:shortcode -->
+[ss_topics]
+<!-- /wp:shortcode --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"ss-section ss-showcase","tagName":"section"} -->
+<section class="wp-block-group ss-section ss-showcase"><!-- wp:heading -->
+<h2 class="wp-block-heading">Worth reading first</h2>
+<!-- /wp:heading -->
+<!-- wp:shortcode -->
+[ss_featured slugs="ai-chatbots-at-home,online-bullying-what-you-can-do,strong-passwords,online-safety-in-the-curriculum"]
+<!-- /wp:shortcode --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"ss-section ss-trail","tagName":"section"} -->
+<section class="wp-block-group ss-section ss-trail"><!-- wp:heading -->
+<h2 class="wp-block-heading">Follow the thread back</h2>
+<!-- /wp:heading -->
+<!-- wp:list {"ordered":true,"className":"ss-steps"} -->
+<ol class="wp-block-list ss-steps"><!-- wp:list-item -->
+<li><strong>A source is named.</strong> Each guide links to the page it was written from.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>An owner looks after it.</strong> One person is responsible for keeping it right.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>A next review date is set.</strong> The site works out current, due soon or overdue from it.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Editors see what is late first.</strong> The review register sorts by urgency.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+<!-- wp:paragraph {"className":"ss-note"} -->
+<p class="ss-note">This is a portfolio demonstration. Its review dates are sample data, and the guidance has not been verified by a safeguarding professional.</p>
+<!-- /wp:paragraph --></section>
+<!-- /wp:group -->
+HTML;
+
 $pages = array(
-	'home'          => array( 'Online safety advice you can check', '<p>Short, plain guidance. Every page shows its source and when it was last reviewed. Choose who you are:</p>
-<ul class="ss-audiences"><li><a href="/teachers/"><strong>Teachers</strong>Classroom resources</a></li><li><a href="/parents/"><strong>Parents and carers</strong>One worry at a time</a></li><li><a href="/young-people/"><strong>Young people</strong>Clear help, no judgement</a></li></ul>
-<p><a href="/resources/">Search all resources</a></p>' ),
-	'teachers'      => array( 'Teachers', '<p>Find a classroom resource by topic or type.</p>[ss_library audience="teachers"]' ),
+	'home'          => array( 'Home', $home ),
+	'teachers'      => array( 'Teachers', '<p>Classroom resources you can find quickly, by topic or type.</p>[ss_library audience="teachers"]' ),
 	'parents'       => array( 'Parents and carers', '<p>Pick the worry you have and read one short guide.</p>[ss_library audience="parents"]' ),
 	'young-people'  => array( 'Young people', '<p>Nothing here is your fault for asking. If you need to talk to someone now, call Childline free on <a href="tel:08001111">0800 1111</a>.</p>[ss_library audience="young-people"]' ),
 	'resources'     => array( 'Resource library', '[ss_library]' ),
@@ -52,7 +152,7 @@ $pages = array(
 <p>The people it is designed for are assumed profiles, not research findings. The resources are short demonstrations written with AI help, and are not professional advice.</p>
 <p>In the demo copy, editors can open the <a href="/wp-admin/edit.php?post_type=ss_resource&amp;page=ss-register">review register</a>.</p>' ),
 	'accessibility' => array( 'Accessibility', '<p>SafeSpace aims to meet WCAG 2.2 level AA. It has not been formally audited, so it does not claim to comply.</p>
-<ul><li>Works with a keyboard, with a visible focus outline and a skip link.</li><li>Status labels use words as well as colour.</li><li>Fonts are stored on the site, so reading it contacts no font service.</li></ul>
+<ul><li>Works with a keyboard, with a visible focus outline and a skip link.</li><li>Status labels use words as well as colour.</li><li>Animation is turned off if your device asks for reduced motion, and pages work without JavaScript.</li><li>Fonts and artwork are stored on the site, so reading it contacts no font or image service.</li></ul>
 <p>Not yet tested with a screen reader. There is no built-in read-aloud or translation; your browser may offer both.</p>' ),
 );
 foreach ( $pages as $slug => $page ) {
@@ -152,4 +252,17 @@ foreach ( $resources as $r ) {
 global $wp_rewrite;
 $wp_rewrite->set_permalink_structure( '/%postname%/' );
 $wp_rewrite->flush_rules( false );
+foreach ( array(
+	'artificial-intelligence' => 'Chatbots, and what to trust.',
+	'bullying'                => 'When messages turn unkind.',
+	'online-safety-at-school' => 'Planning lessons that stick.',
+	'privacy-and-security'    => 'Keeping accounts your own.',
+	'reporting'               => 'Where to take a concern.',
+) as $slug => $text ) {
+	$term = get_term_by( 'slug', $slug, 'ss_topic' );
+	if ( $term && ! $term->description ) {
+		wp_update_term( $term->term_id, 'ss_topic', array( 'description' => $text ) );
+	}
+}
+
 echo 'seeded';

@@ -40,7 +40,7 @@ function ss_register() {
 		'rewrite'     => array( 'slug' => 'resources', 'with_front' => false ),
 		'menu_icon'   => 'dashicons-shield',
 		// Classic edit screen, so missing-field notices show straight after saving.
-		'supports'    => array( 'title', 'editor', 'excerpt', 'author', 'revisions' ),
+		'supports'    => array( 'title', 'editor', 'excerpt', 'author', 'revisions', 'thumbnail' ),
 	) );
 
 	foreach ( SS_TAXONOMIES as $slug => $names ) {
@@ -173,9 +173,13 @@ function ss_term_names( $post_id, $taxonomy ) {
 }
 
 function ss_card( $post_id ) {
+	// The theme supplies the picture, so the data still works under any other theme.
+	$art = apply_filters( 'ss_card_art', '', $post_id );
 	return sprintf(
-		'<li class="ss-card"><p class="ss-card__meta">%s</p><h3><a href="%s">%s</a></h3><p>%s</p><p>%s</p><p class="ss-card__meta">For: %s</p></li>',
-		esc_html( ss_term_names( $post_id, 'ss_type' ) . ' · ' . ss_term_names( $post_id, 'ss_topic' ) ),
+		'<li class="ss-card">%1$s<div class="ss-card__body"><p class="ss-card__meta"><span>%2$s</span> <span>%3$s</span></p><h3><a href="%4$s">%5$s</a></h3><p>%6$s</p><p class="ss-card__foot">%7$s <span class="ss-card__for">For %8$s</span></p></div></li>',
+		$art ? '<div class="ss-card__art" aria-hidden="true">' . $art . '</div>' : '',
+		esc_html( ss_term_names( $post_id, 'ss_topic' ) ),
+		esc_html( ss_term_names( $post_id, 'ss_type' ) ),
 		esc_url( get_permalink( $post_id ) ),
 		esc_html( get_the_title( $post_id ) ),
 		esc_html( get_post_field( 'post_excerpt', $post_id ) ),
@@ -184,12 +188,22 @@ function ss_card( $post_id ) {
 	);
 }
 
+/** A query-string value as a plain string, or ''. */
+function ss_query_value( $key ) {
+	return isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ? sanitize_text_field( wp_unslash( $_GET[ $key ] ) ) : '';
+}
+
+function ss_library_url() {
+	$page = get_page_by_path( 'resources' );
+	return $page ? get_permalink( $page ) : home_url( '/resources/' );
+}
+
 /** [ss_library] or [ss_library audience="teachers"]. A fixed audience cannot be changed from the URL. */
 add_shortcode( 'ss_library', function ( $atts ) {
 	$atts    = shortcode_atts( array( 'audience' => '' ), $atts );
 	$chosen  = array();
 	$filters = SS_TAXONOMIES;
-	$search  = isset( $_GET['ss_q'] ) && is_string( $_GET['ss_q'] ) ? sanitize_text_field( wp_unslash( $_GET['ss_q'] ) ) : '';
+	$search  = ss_query_value( 'ss_q' );
 	$query   = array(
 		'post_type'   => 'ss_resource',
 		'post_status' => 'publish',
@@ -204,7 +218,7 @@ add_shortcode( 'ss_library', function ( $atts ) {
 		$query['order']   = 'DESC';
 	}
 	foreach ( SS_TAXONOMIES as $taxonomy => $names ) {
-		$chosen[ $taxonomy ] = isset( $_GET[ $taxonomy ] ) && is_string( $_GET[ $taxonomy ] ) ? sanitize_title( wp_unslash( $_GET[ $taxonomy ] ) ) : '';
+		$chosen[ $taxonomy ] = sanitize_title( ss_query_value( $taxonomy ) );
 		if ( 'ss_audience' === $taxonomy && $atts['audience'] ) {
 			$chosen[ $taxonomy ] = $atts['audience'];
 			unset( $filters[ $taxonomy ] );
@@ -216,28 +230,95 @@ add_shortcode( 'ss_library', function ( $atts ) {
 	$posts = get_posts( $query );
 	$url   = get_permalink();
 
+	// Each active filter, linking to the same search without it.
+	$values = array_filter( array( 'ss_q' => $search ) + array_intersect_key( $chosen, $filters ), 'strlen' );
+	$chips  = array();
+	foreach ( $values as $key => $value ) {
+		$term    = 'ss_q' === $key ? null : get_term_by( 'slug', $value, $key );
+		$label   = $term ? $term->name : $value;
+		$rest    = array_diff_key( $values, array( $key => 1 ) );
+		$chips[] = array( $label, add_query_arg( array_map( 'rawurlencode', $rest ), $url ) . '#results' );
+	}
+
 	ob_start();
 	?>
-	<form class="ss-filters" method="get" action="<?php echo esc_url( $url ); ?>" role="search" aria-label="Filter resources">
-		<p><label for="ss_q">Keyword</label><input type="search" id="ss_q" name="ss_q" value="<?php echo esc_attr( $search ); ?>"></p>
-		<?php foreach ( $filters as $taxonomy => $names ) : ?>
-			<p><label for="<?php echo esc_attr( $taxonomy ); ?>"><?php echo esc_html( $names[1] ); ?></label>
-			<select id="<?php echo esc_attr( $taxonomy ); ?>" name="<?php echo esc_attr( $taxonomy ); ?>">
-				<option value="">All</option>
-				<?php foreach ( get_terms( array( 'taxonomy' => $taxonomy ) ) as $term ) : ?>
-					<option value="<?php echo esc_attr( $term->slug ); ?>" <?php selected( $chosen[ $taxonomy ], $term->slug ); ?>><?php echo esc_html( $term->name ); ?></option>
-				<?php endforeach; ?>
-			</select></p>
-		<?php endforeach; ?>
-		<p class="ss-filters__actions"><button type="submit" class="ss-button">Show resources</button> <a href="<?php echo esc_url( $url ); ?>">Clear</a></p>
+	<form class="ss-filters" method="get" action="<?php echo esc_url( $url ); ?>#results" role="search" aria-label="Filter resources">
+		<div class="ss-filters__search">
+			<label for="ss_q">Search guidance</label>
+			<input type="search" id="ss_q" name="ss_q" value="<?php echo esc_attr( $search ); ?>" placeholder="Try bullying or passwords">
+			<button type="submit" class="ss-button">Search</button>
+		</div>
+		<button type="button" class="ss-filters__toggle" aria-expanded="false" aria-controls="ss-filter-fields">Filters</button>
+		<div class="ss-filters__fields" id="ss-filter-fields">
+			<?php foreach ( $filters as $taxonomy => $names ) : ?>
+				<p><label for="<?php echo esc_attr( $taxonomy ); ?>"><?php echo esc_html( $names[1] ); ?></label>
+				<select id="<?php echo esc_attr( $taxonomy ); ?>" name="<?php echo esc_attr( $taxonomy ); ?>">
+					<option value="">All</option>
+					<?php foreach ( get_terms( array( 'taxonomy' => $taxonomy ) ) as $term ) : ?>
+						<option value="<?php echo esc_attr( $term->slug ); ?>" <?php selected( $chosen[ $taxonomy ], $term->slug ); ?>><?php echo esc_html( $term->name ); ?></option>
+					<?php endforeach; ?>
+				</select></p>
+			<?php endforeach; ?>
+			<button type="submit" class="ss-button ss-button--quiet">Apply filters</button>
+		</div>
 	</form>
-	<h2 class="ss-count"><?php echo esc_html( sprintf( _n( '%d resource', '%d resources', count( $posts ) ), count( $posts ) ) ); ?></h2>
-	<?php if ( $posts ) : ?>
-		<ul class="ss-cards"><?php foreach ( $posts as $post ) { echo ss_card( $post->ID ); } ?></ul>
-	<?php else : ?>
-		<p>Nothing matches. Try a shorter keyword, set a filter back to All, or <a href="<?php echo esc_url( $url ); ?>">clear the search</a>.</p>
-	<?php endif;
+	<div class="ss-results" id="results">
+		<div class="ss-results__head">
+			<h2 class="ss-count"><?php echo esc_html( sprintf( _n( '%d resource', '%d resources', count( $posts ) ), count( $posts ) ) ); ?></h2>
+			<?php if ( $chips ) : ?>
+				<ul class="ss-chips" aria-label="Active filters">
+					<?php foreach ( $chips as $chip ) : ?>
+						<li><a href="<?php echo esc_url( $chip[1] ); ?>"><span class="screen-reader-text">Remove filter </span><?php echo esc_html( $chip[0] ); ?> <span aria-hidden="true">×</span></a></li>
+					<?php endforeach; ?>
+					<li><a class="ss-chips__clear" href="<?php echo esc_url( $url ); ?>">Clear all</a></li>
+				</ul>
+			<?php endif; ?>
+		</div>
+		<?php if ( $posts ) : ?>
+			<ul class="ss-cards"><?php foreach ( $posts as $post ) { echo ss_card( $post->ID ); } ?></ul>
+		<?php else : ?>
+			<div class="ss-empty">
+				<?php echo apply_filters( 'ss_empty_art', '' ); ?>
+				<p>Nothing matches. Try a shorter keyword, set a filter back to All, or <a href="<?php echo esc_url( $url ); ?>">clear the search</a>.</p>
+			</div>
+		<?php endif; ?>
+	</div>
+	<?php
 	return ob_get_clean();
+} );
+
+/** [ss_search]: a search box that lands in the library. */
+add_shortcode( 'ss_search', function () {
+	return '<form class="ss-search" method="get" action="' . esc_url( ss_library_url() ) . '#results" role="search">'
+		. '<label for="ss-home-q">Search the guidance</label><div><input type="search" id="ss-home-q" name="ss_q" placeholder="Try bullying or passwords">'
+		. '<button type="submit" class="ss-button">Search</button></div></form>';
+} );
+
+/** [ss_topics]: every topic that has resources, linking to the filtered library. */
+add_shortcode( 'ss_topics', function () {
+	$items = '';
+	foreach ( get_terms( array( 'taxonomy' => 'ss_topic' ) ) as $term ) {
+		$art    = apply_filters( 'ss_topic_art', '', $term->slug );
+		$items .= sprintf(
+			'<li class="ss-topic"><a href="%s">%s<strong>%s</strong><span>%s</span><span class="ss-topic__count">%s</span></a></li>',
+			esc_url( add_query_arg( 'ss_topic', $term->slug, ss_library_url() ) . '#results' ),
+			$art ? '<span class="ss-topic__art" aria-hidden="true">' . $art . '</span>' : '',
+			esc_html( $term->name ),
+			esc_html( $term->description ),
+			esc_html( sprintf( _n( '%d resource', '%d resources', $term->count ), $term->count ) )
+		);
+	}
+	return '<ul class="ss-topics">' . $items . '</ul>';
+} );
+
+/** [ss_featured slugs="a,b"]: the chosen resources in that order, else the four newest. */
+add_shortcode( 'ss_featured', function ( $atts ) {
+	$atts  = shortcode_atts( array( 'slugs' => '' ), $atts );
+	$slugs = array_filter( array_map( 'sanitize_title', explode( ',', $atts['slugs'] ) ) );
+	$query = array( 'post_type' => 'ss_resource', 'numberposts' => 4 );
+	$posts = $slugs ? get_posts( $query + array( 'post_name__in' => $slugs, 'orderby' => 'post_name__in' ) ) : array();
+	$posts = $posts ? $posts : get_posts( $query );
+	return '<ul class="ss-cards ss-cards--featured">' . implode( '', array_map( 'ss_card', wp_list_pluck( $posts, 'ID' ) ) ) . '</ul>';
 } );
 
 /** Up to three other resources on the same topic. */
