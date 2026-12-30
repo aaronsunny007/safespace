@@ -12,7 +12,7 @@
 		<p><strong><?php echo esc_html( get_the_excerpt() ); ?></strong></p>
 		<?php the_content(); ?>
 		<section class="ss-record" aria-labelledby="ss-record-title">
-			<h2 id="ss-record-title">How this was checked</h2>
+			<h2 id="ss-record-title">Source and review</h2>
 			<dl>
 				<dt>Source</dt>
 				<dd><a href="<?php echo esc_url( get_post_meta( $id, 'ss_source_url', true ) ); ?>"><?php echo esc_html( get_post_meta( $id, 'ss_source_name', true ) ); ?></a></dd>
