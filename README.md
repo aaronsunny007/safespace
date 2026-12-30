@@ -4,9 +4,9 @@ A small WordPress resource hub that shows one thing: safeguarding content can be
 
 SafeSpace is an independent portfolio demonstration. It is not a support service and is not connected to INEQE or any safeguarding organisation.
 
-[![22-second SafeSpace promo: the homepage, resource library, an overdue resource and the review register](docs/promo/safespace-promo.gif)](docs/promo/safespace-promo.mp4)
+[![22-second SafeSpace promo: the homepage, resource library, an overdue resource and the review register](docs/promo/safespace-promo.gif)](docs/promo/safespace-promo.mp4?raw=true)
 
-[Watch with sound (MP4)](docs/promo/safespace-promo.mp4)
+[Download the video with sound effects (MP4, 4 MB)](docs/promo/safespace-promo.mp4?raw=true)
 
 ## Try it
 
