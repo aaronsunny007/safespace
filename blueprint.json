@@ -1,0 +1,13 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"features": { "networking": true },
+	"login": true,
+	"steps": [
+		{ "step": "installTheme", "themeData": { "resource": "wordpress.org/themes", "slug": "hello-elementor" }, "options": { "activate": false } },
+		{ "step": "installPlugin", "pluginData": { "resource": "git:directory", "url": "https://github.com/aaronsunny007/safespace", "ref": "main", "path": "safespace-core" }, "options": { "activate": true, "targetFolderName": "safespace-core" } },
+		{ "step": "installTheme", "themeData": { "resource": "git:directory", "url": "https://github.com/aaronsunny007/safespace", "ref": "main", "path": "safespace-theme" }, "options": { "activate": true, "targetFolderName": "safespace-theme" } },
+		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; require WP_PLUGIN_DIR . '/safespace-core/demo/seed.php';" }
+	]
+}
